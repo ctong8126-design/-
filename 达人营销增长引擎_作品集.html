@@ -1,0 +1,1238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>增长引擎 · 北美/日韩达人营销全链路作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+JP:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#12151C;
+    --panel:#1B1F29;
+    --panel-2:#212739;
+    --panel-3:#262d40;
+    --ink:#E8E6DE;
+    --ink-dim:#9BA0AE;
+    --ink-faint:#5E6472;
+    --gold:#C9A227;
+    --gold-soft:rgba(201,162,39,0.16);
+    --teal:#4FA890;
+    --teal-soft:rgba(79,168,144,0.16);
+    --brick:#C1543F;
+    --brick-soft:rgba(193,84,63,0.16);
+    --line:rgba(232,230,222,0.10);
+    --line-strong:rgba(232,230,222,0.20);
+    --display:'Space Grotesk',sans-serif;
+    --body:'IBM Plex Sans','IBM Plex Sans JP','IBM Plex Sans KR',sans-serif;
+    --mono:'IBM Plex Mono',monospace;
+    --radius:10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:
+      radial-gradient(ellipse 900px 500px at 15% -10%, rgba(201,162,39,0.07), transparent 60%),
+      radial-gradient(ellipse 700px 500px at 100% 0%, rgba(79,168,144,0.06), transparent 60%),
+      var(--bg);
+    color:var(--ink);
+    font-family:var(--body);
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+  }
+  ::selection{background:var(--gold-soft); color:var(--ink);}
+  a{color:inherit;}
+  .wrap{max-width:1240px; margin:0 auto; padding:0 32px;}
+
+  /* ---------- top status bar ---------- */
+  .statusbar{
+    border-bottom:1px solid var(--line);
+    background:rgba(18,21,28,0.9);
+    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:40;
+  }
+  .statusbar-inner{
+    max-width:1240px; margin:0 auto; padding:0 32px;
+    display:flex; align-items:center; justify-content:space-between;
+    height:44px; font-family:var(--mono); font-size:12px; color:var(--ink-dim);
+    letter-spacing:0.02em;
+  }
+  .statusbar .dot{
+    display:inline-block; width:6px; height:6px; border-radius:50%;
+    background:var(--teal); margin-right:7px; box-shadow:0 0 0 3px var(--teal-soft);
+    animation:pulse 2.2s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+  .statusbar-right{display:flex; gap:22px;}
+  .statusbar-right span b{color:var(--ink); font-weight:500;}
+
+  /* ---------- hero ---------- */
+  .hero{padding:76px 0 56px; border-bottom:1px solid var(--line);}
+  .hero-eyebrow{
+    font-family:var(--mono); font-size:12px; color:var(--gold);
+    letter-spacing:0.14em; text-transform:uppercase; margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .hero-eyebrow::before{content:''; width:22px; height:1px; background:var(--gold);}
+  .hero h1{
+    font-family:var(--display); font-weight:700;
+    font-size:clamp(34px,4.6vw,58px); line-height:1.06; margin:0 0 22px;
+    letter-spacing:-0.01em; max-width:920px;
+  }
+  .hero h1 .accent{color:var(--gold);}
+  .hero p.lede{
+    font-size:17px; color:var(--ink-dim); max-width:640px; margin:0 0 34px;
+  }
+  .hero-stats{display:flex; gap:0; flex-wrap:wrap; border-top:1px solid var(--line);}
+  .hero-stat{
+    padding:20px 30px 4px 0; margin-right:30px; border-right:1px solid var(--line);
+    min-width:140px;
+  }
+  .hero-stat:last-child{border-right:none;}
+  .hero-stat .num{font-family:var(--mono); font-size:26px; color:var(--ink); font-weight:600;}
+  .hero-stat .num small{font-size:14px; color:var(--ink-faint); font-weight:400; margin-left:2px;}
+  .hero-stat .label{font-size:12px; color:var(--ink-faint); margin-top:4px;}
+
+  /* ---------- pipeline rail nav ---------- */
+  .rail-nav{
+    display:flex; border-bottom:1px solid var(--line);
+    background:var(--panel);
+    position:sticky; top:44px; z-index:30;
+    overflow-x:auto;
+  }
+  .rail-btn{
+    flex:1; min-width:170px;
+    display:flex; align-items:center; gap:12px;
+    padding:16px 20px; cursor:pointer; border:none; background:transparent;
+    border-right:1px solid var(--line);
+    color:var(--ink-faint); font-family:var(--body); text-align:left;
+    transition:background 0.15s ease, color 0.15s ease;
+    position:relative;
+  }
+  .rail-btn:last-child{border-right:none;}
+  .rail-btn .n{
+    font-family:var(--mono); font-size:11px; color:var(--ink-faint);
+    border:1px solid var(--line-strong); border-radius:4px; padding:2px 6px;
+  }
+  .rail-btn .t{font-size:13.5px; font-weight:500;}
+  .rail-btn .s{display:block; font-size:11px; color:var(--ink-faint); font-weight:400; margin-top:1px;}
+  .rail-btn:hover{background:var(--panel-2); color:var(--ink);}
+  .rail-btn.active{background:var(--panel-2); color:var(--ink);}
+  .rail-btn.active .n{border-color:var(--gold); color:var(--gold);}
+  .rail-btn.active::after{
+    content:''; position:absolute; left:0; right:0; bottom:-1px; height:2px; background:var(--gold);
+  }
+
+  /* ---------- stage panels ---------- */
+  main{padding:44px 0 90px;}
+  .stage-panel{display:none;}
+  .stage-panel.active{display:block; animation:fadein 0.35s ease;}
+  @keyframes fadein{from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:translateY(0);}}
+
+  .stage-head{display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:26px; flex-wrap:wrap; gap:14px;}
+  .stage-head h2{font-family:var(--display); font-size:26px; margin:0 0 6px; font-weight:600;}
+  .stage-head p{color:var(--ink-dim); font-size:14px; margin:0; max-width:600px;}
+  .stage-tag{
+    font-family:var(--mono); font-size:11px; color:var(--ink-faint);
+    border:1px solid var(--line-strong); padding:4px 10px; border-radius:20px; white-space:nowrap;
+  }
+
+  .panel{
+    background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    padding:22px 24px;
+  }
+  .panel + .panel{margin-top:18px;}
+  .panel h3{font-family:var(--display); font-size:15px; margin:0 0 4px; font-weight:600; color:var(--ink);}
+  .panel .sub{font-size:12.5px; color:var(--ink-faint); margin:0 0 16px;}
+
+  /* config controls */
+  .config-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:20px;}
+  .field{margin-bottom:2px;}
+  .field label{
+    display:flex; justify-content:space-between; font-size:12.5px; color:var(--ink-dim);
+    margin-bottom:8px; font-family:var(--mono);
+  }
+  .field label .val{color:var(--gold); font-weight:600;}
+  input[type=range]{
+    -webkit-appearance:none; width:100%; height:3px; background:var(--line-strong);
+    border-radius:2px; outline:none;
+  }
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none; width:14px; height:14px; border-radius:50%;
+    background:var(--gold); cursor:pointer; border:2px solid var(--bg);
+    box-shadow:0 0 0 1px var(--gold);
+  }
+  input[type=number], input[type=text], input[type=date], select, textarea{
+    background:var(--panel-2); border:1px solid var(--line-strong); color:var(--ink);
+    border-radius:6px; padding:8px 10px; font-family:var(--mono); font-size:13px;
+    width:100%;
+  }
+  select{font-family:var(--body);}
+  textarea{font-family:var(--body); resize:vertical;}
+  input:focus, select:focus, textarea:focus, button:focus-visible{
+    outline:2px solid var(--teal); outline-offset:1px;
+  }
+  .inline-num{display:flex; align-items:center; gap:8px;}
+  .inline-num input{width:90px;}
+
+  /* buttons */
+  .btn{
+    font-family:var(--body); font-weight:500; font-size:13.5px; padding:9px 18px;
+    border-radius:6px; border:1px solid var(--line-strong); background:var(--panel-2);
+    color:var(--ink); cursor:pointer; transition:all 0.15s ease;
+  }
+  .btn:hover{border-color:var(--ink-faint);}
+  .btn-primary{background:var(--gold); color:#1B1500; border-color:var(--gold); font-weight:600;}
+  .btn-primary:hover{background:#dbb32d;}
+  .btn-teal{background:var(--teal); color:#062119; border-color:var(--teal); font-weight:600;}
+  .btn-teal:hover{background:#5cbba3;}
+  .btn-ghost{background:transparent;}
+  .btn-sm{padding:6px 12px; font-size:12px;}
+
+  /* tables */
+  .table-wrap{overflow-x:auto; border:1px solid var(--line); border-radius:8px;}
+  table{width:100%; border-collapse:collapse; font-size:13px; min-width:900px;}
+  thead th{
+    text-align:left; font-family:var(--mono); font-size:11px; color:var(--ink-faint);
+    text-transform:uppercase; letter-spacing:0.04em; padding:11px 12px;
+    background:var(--panel-2); border-bottom:1px solid var(--line); white-space:nowrap;
+    cursor:pointer; user-select:none;
+  }
+  thead th:hover{color:var(--ink);}
+  thead th.sort-active{color:var(--gold);}
+  tbody td{padding:10px 12px; border-bottom:1px solid var(--line); white-space:nowrap; color:var(--ink-dim);}
+  tbody tr:last-child td{border-bottom:none;}
+  tbody tr:hover{background:var(--panel-2);}
+  tbody tr.selected{background:var(--gold-soft);}
+  td.num, th.num{font-family:var(--mono);}
+  td.strong{color:var(--ink); font-weight:600; font-family:var(--mono);}
+  .pill{
+    display:inline-block; padding:3px 9px; border-radius:20px; font-size:11px;
+    font-family:var(--mono); white-space:nowrap;
+  }
+  .pill-head{background:var(--gold-soft); color:var(--gold);}
+  .pill-mid{background:var(--teal-soft); color:var(--teal);}
+  .pill-tail{background:rgba(232,230,222,0.08); color:var(--ink-faint);}
+  .pill-est{background:var(--brick-soft); color:var(--brick); margin-left:6px;}
+  .table-controls{display:flex; gap:8px; margin-bottom:14px; flex-wrap:wrap; align-items:center;}
+  .filter-btn{
+    font-family:var(--mono); font-size:11.5px; padding:6px 13px; border-radius:20px;
+    border:1px solid var(--line-strong); background:transparent; color:var(--ink-faint); cursor:pointer;
+  }
+  .filter-btn.active{background:var(--panel-3); color:var(--ink); border-color:var(--ink-faint);}
+  td input[type=number]{width:64px; padding:4px 6px; font-size:12px;}
+  td select{padding:5px 8px; font-size:12px; width:auto;}
+
+  .grid-2{display:grid; grid-template-columns:1.5fr 1fr; gap:18px;}
+  @media (max-width:900px){.grid-2{grid-template-columns:1fr;}}
+
+  /* gauge */
+  .gauge-wrap{display:flex; flex-direction:column; align-items:center; padding:10px 0 4px;}
+  .gauge{
+    width:190px; height:190px; border-radius:50%; position:relative;
+    display:flex; align-items:center; justify-content:center;
+  }
+  .gauge-inner{
+    width:136px; height:136px; border-radius:50%; background:var(--panel);
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    border:1px solid var(--line);
+  }
+  .gauge-inner .score{font-family:var(--mono); font-size:38px; font-weight:600; color:var(--ink); line-height:1;}
+  .gauge-inner .of100{font-size:11px; color:var(--ink-faint); margin-top:4px; font-family:var(--mono);}
+  .gauge-legend{width:100%; margin-top:18px;}
+  .gauge-legend-row{
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12.5px; padding:7px 0; border-bottom:1px solid var(--line);
+  }
+  .gauge-legend-row:last-child{border-bottom:none;}
+  .gauge-legend-row .k{display:flex; align-items:center; gap:8px; color:var(--ink-dim);}
+  .gauge-legend-row .swatch{width:9px; height:9px; border-radius:2px;}
+  .gauge-legend-row .v{font-family:var(--mono); color:var(--ink);}
+
+  .empty-hint{color:var(--ink-faint); font-size:12.5px; padding:8px 0; font-family:var(--mono);}
+
+  /* stage 3 */
+  .prompt-box{
+    background:#0D1016; border:1px solid var(--line-strong); border-radius:8px;
+    padding:16px 18px; font-family:var(--mono); font-size:12.5px; color:var(--ink-dim);
+    white-space:pre-wrap; max-height:280px; overflow-y:auto; line-height:1.7;
+  }
+  .prompt-box .var{color:var(--gold);}
+  .output-box{
+    background:var(--panel-2); border:1px solid var(--line-strong); border-radius:8px;
+    padding:18px 20px; font-size:14px; white-space:pre-wrap; line-height:1.75; min-height:120px;
+  }
+  .disclaimer{
+    font-size:11.5px; color:var(--ink-faint); font-family:var(--mono);
+    border-left:2px solid var(--gold); padding-left:10px; margin-top:10px;
+  }
+  .chip-row{display:flex; gap:8px; flex-wrap:wrap;}
+  .chip{
+    display:inline-flex; align-items:center; gap:6px; font-size:12.5px;
+    padding:6px 12px; border-radius:20px; border:1px solid var(--line-strong);
+    background:var(--panel-2); cursor:pointer; color:var(--ink-dim);
+  }
+  .chip input{margin:0;}
+  .chip.checked{border-color:var(--teal); color:var(--ink); background:var(--teal-soft);}
+
+  /* stage 4 */
+  .stat-bar{display:flex; gap:0; flex-wrap:wrap; border:1px solid var(--line); border-radius:8px; overflow:hidden; margin-bottom:18px;}
+  .stat-cell{flex:1; min-width:130px; padding:16px 18px; border-right:1px solid var(--line); background:var(--panel);}
+  .stat-cell:last-child{border-right:none;}
+  .stat-cell .v{font-family:var(--mono); font-size:22px; color:var(--ink); font-weight:600;}
+  .stat-cell .l{font-size:11.5px; color:var(--ink-faint); margin-top:3px;}
+  .log-panel{
+    margin-top:14px; font-family:var(--mono); font-size:11.5px; color:var(--ink-faint);
+    max-height:120px; overflow-y:auto; border-top:1px solid var(--line); padding-top:10px;
+  }
+  .log-panel div{padding:3px 0;}
+  .log-panel .t{color:var(--teal);}
+
+  /* stage 5 */
+  .kpi-grid{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; margin-bottom:18px;}
+  .kpi{
+    border:1px solid var(--line); border-radius:8px; padding:16px 18px; background:var(--panel);
+  }
+  .kpi .l{font-size:11.5px; color:var(--ink-faint); font-family:var(--mono); margin-bottom:8px;}
+  .kpi .v{font-family:var(--mono); font-size:24px; font-weight:600; color:var(--ink);}
+  .kpi .v.good{color:var(--teal);}
+  .kpi .v.bad{color:var(--brick);}
+  .funnel{display:flex; align-items:flex-end; gap:14px; height:170px; padding:10px 6px 0;}
+  .funnel-bar{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; height:100%;}
+  .funnel-bar .bar{
+    width:100%; max-width:70px; background:linear-gradient(180deg, var(--teal), var(--panel-3));
+    border-radius:4px 4px 0 0; transition:height 0.3s ease;
+  }
+  .funnel-bar .fv{font-family:var(--mono); font-size:12px; margin-top:8px; color:var(--ink);}
+  .funnel-bar .fl{font-size:11px; color:var(--ink-faint); margin-top:2px;}
+  .retention-row{display:flex; align-items:flex-end; gap:20px; height:100px; margin-top:6px;}
+  .retention-bar{display:flex; flex-direction:column; align-items:center; flex:1;}
+  .retention-bar .bar{width:34px; background:var(--gold); border-radius:3px 3px 0 0;}
+  .retention-bar .lab{font-size:11px; color:var(--ink-faint); margin-top:6px; font-family:var(--mono);}
+  .report-box{
+    background:var(--panel-2); border:1px solid var(--line-strong); border-radius:8px;
+    padding:20px 22px; font-size:14px; line-height:1.85; white-space:pre-wrap;
+  }
+  .report-box b{color:var(--gold); font-family:var(--mono);}
+
+  footer{border-top:1px solid var(--line); padding:26px 0 40px;}
+  footer p{font-size:11.5px; color:var(--ink-faint); font-family:var(--mono); max-width:760px; line-height:1.7;}
+
+  @media (max-width:640px){
+    .wrap{padding:0 18px;}
+    .hero{padding:56px 0 40px;}
+    .rail-btn .s{display:none;}
+    .grid-2{grid-template-columns:1fr;}
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="statusbar-inner">
+    <span><span class="dot"></span>LIVE DEMO · 数据全部模拟生成</span>
+    <div class="statusbar-right">
+      <span>达人池 <b id="stat-total">--</b></span>
+      <span>市场 <b>北美 · 日本 · 韩国</b></span>
+      <span>阶段 <b id="stat-stage">01 / 05</b></span>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">达人营销增长引擎 · 作品集演示</div>
+    <h1>从一份粉丝表格，<br>到一套<span class="accent">可配置</span>的增长工作流。</h1>
+    <p class="lede">
+      面向北美 / 日本 / 韩国市场的达人筛选与触达半自动化流程：数据采集 → 智能评分 → AI个性化邮件生成 → 批量触达管理 → 效果追踪复盘。
+      所有评分权重、分级阈值、转化假设均可在页面上实时调整——不是写死的规则，是一套可复用的方法论。
+    </p>
+    <div class="hero-stats">
+      <div class="hero-stat"><div class="num" id="hs-total">32</div><div class="label">模拟达人样本</div></div>
+      <div class="hero-stat"><div class="num">5<small>个阶段</small></div><div class="label">全链路闭环</div></div>
+      <div class="hero-stat"><div class="num">100<small>分制</small></div><div class="label">综合评分体系</div></div>
+      <div class="hero-stat"><div class="num">0<small>项写死</small></div><div class="label">权重/阈值全可配置</div></div>
+    </div>
+  </div>
+</header>
+
+<nav class="rail-nav" id="rail-nav">
+  <button class="rail-btn active" data-stage="1"><span class="n">01</span><span><span class="t">数据采集</span><span class="s">达人资源池</span></span></button>
+  <button class="rail-btn" data-stage="2"><span class="n">02</span><span><span class="t">智能评分</span><span class="s">100分制 · 可配置权重</span></span></button>
+  <button class="rail-btn" data-stage="3"><span class="n">03</span><span><span class="t">AI邮件生成</span><span class="s">Prompt驱动的个性化触达</span></span></button>
+  <button class="rail-btn" data-stage="4"><span class="n">04</span><span><span class="t">批量触达</span><span class="s">状态追踪与漏斗</span></span></button>
+  <button class="rail-btn" data-stage="5"><span class="n">05</span><span><span class="t">效果追踪</span><span class="s">CAC · ROI · 周报</span></span></button>
+</nav>
+
+<main class="wrap">
+
+  <section class="stage-panel active" id="stage-1"></section>
+  <section class="stage-panel" id="stage-2"></section>
+  <section class="stage-panel" id="stage-3"></section>
+  <section class="stage-panel" id="stage-4"></section>
+  <section class="stage-panel" id="stage-5"></section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>
+      说明：本页面中出现的全部达人账号、粉丝数据、报价、往来邮件与效果数据均为教学演示目的虚构模拟，不对应任何真实个人或真实商业报价，仅用于展示达人营销全链路的方法论与工具设计能力。
+      互动率/CPM基准参考2026年行业公开报告的量级区间，用于校准评分逻辑的合理性。
+    </p>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   全局配置与模拟数据
+   ========================================================= */
+
+// 平台"优秀互动率"基准 (%), 可在评分阶段调整
+const engagementBenchmark = { YouTube: 3.5, TikTok: 8, Instagram: 5, X: 3, NaverBlog: 4 };
+
+// CPM基准 (低/高, 美元/千次曝光), 可在评分阶段调整
+const cpmBenchmark = { low: 8, high: 25 };
+
+// 分级门槛 (粉丝数), 可在评分阶段调整
+const tierThreshold = { head: 500000, mid: 50000 };
+
+// 评分权重 (0-100, 自动归一化), 可在评分阶段调整
+const weights = { engagement: 35, quality: 20, match: 20, value: 25 };
+
+// ---- 模拟达人资源池 (32条, 均为虚构账号) ----
+const DATA = [
+  {id:1, handle:"DeskFlowDan", market:"北美", platform:"YouTube", niche:"职场效率", nicheLocal:"workplace productivity", lang:"英语", followers:680000, avgViews:210000, avgLikes:9800, avgComments:640, avgShares:0, price:6000, contentMatch:82, audienceQuality:78, estimated:false},
+  {id:2, handle:"MiraCodes", market:"北美", platform:"YouTube", niche:"AI工具测评", nicheLocal:"AI tool reviews", lang:"英语", followers:210000, avgViews:68000, avgLikes:3400, avgComments:310, avgShares:0, price:2400, contentMatch:90, audienceQuality:83, estimated:false},
+  {id:3, handle:"QuickTaskQ", market:"北美", platform:"TikTok", niche:"效率技巧", nicheLocal:"productivity hacks", lang:"英语", followers:340000, avgViews:480000, avgLikes:52000, avgComments:890, avgShares:4100, price:1800, contentMatch:75, audienceQuality:70, estimated:false},
+  {id:4, handle:"NoteNinjaNat", market:"北美", platform:"Instagram", niche:"学生学习", nicheLocal:"student study tips", lang:"英语", followers:95000, avgViews:40000, avgLikes:3200, avgComments:210, avgShares:0, price:900, contentMatch:73, audienceQuality:74, estimated:false},
+  {id:5, handle:"GrindGains", market:"北美", platform:"TikTok", niche:"职场成长", nicheLocal:"career growth", lang:"英语", followers:48000, avgViews:61000, avgLikes:5200, avgComments:180, avgShares:410, price:450, contentMatch:68, audienceQuality:65, estimated:false},
+  {id:6, handle:"StackStudyCo", market:"北美", platform:"YouTube", niche:"学生效率", nicheLocal:"student productivity", lang:"英语", followers:32000, avgViews:9800, avgLikes:640, avgComments:88, avgShares:0, price:700, contentMatch:71, audienceQuality:69, estimated:false},
+  {id:7, handle:"PixelPathPete", market:"北美", platform:"YouTube", niche:"科技测评", nicheLocal:"tech reviews", lang:"英语", followers:1200000, avgViews:320000, avgLikes:14000, avgComments:980, avgShares:0, price:18000, contentMatch:64, audienceQuality:88, estimated:false},
+  {id:8, handle:"FocusFrameFi", market:"北美", platform:"Instagram", niche:"AI工具", nicheLocal:"AI tools", lang:"英语", followers:18000, avgViews:7200, avgLikes:640, avgComments:52, avgShares:0, price:280, contentMatch:80, audienceQuality:62, estimated:false},
+  {id:9, handle:"RapidReeceReview", market:"北美", platform:"TikTok", niche:"科技测评", nicheLocal:"tech reviews", lang:"英语", followers:260000, avgViews:390000, avgLikes:31000, avgComments:720, avgShares:2600, price:1500, contentMatch:77, audienceQuality:72, estimated:false},
+  {id:10, handle:"ByteSizeBri", market:"北美", platform:"YouTube", niche:"AI工具教程", nicheLocal:"AI tool tutorials", lang:"英语", followers:76000, avgViews:21000, avgLikes:1400, avgComments:140, avgShares:0, price:900, contentMatch:85, audienceQuality:75, estimated:false},
+  {id:11, handle:"HustleHQHana", market:"北美", platform:"Instagram", niche:"职场", nicheLocal:"career content", lang:"英语", followers:41000, avgViews:15000, avgLikes:1100, avgComments:90, avgShares:0, price:500, contentMatch:66, audienceQuality:63, estimated:false},
+  {id:12, handle:"TinyToolsTia", market:"北美", platform:"TikTok", niche:"学生KOC", nicheLocal:"student life & tips", lang:"英语", followers:12000, avgViews:24000, avgLikes:2600, avgComments:95, avgShares:210, price:180, contentMatch:70, audienceQuality:60, estimated:false},
+  {id:13, handle:"CloudCareerCole", market:"北美", platform:"YouTube", niche:"职场成长", nicheLocal:"career growth", lang:"英语", followers:155000, avgViews:42000, avgLikes:2100, avgComments:260, avgShares:0, price:2200, contentMatch:79, audienceQuality:76, estimated:false},
+  {id:14, handle:"SideDeskSam", market:"北美", platform:"Instagram", niche:"学生KOC", nicheLocal:"student life & tips", lang:"英语", followers:8500, avgViews:3100, avgLikes:240, avgComments:30, avgShares:0, price:150, contentMatch:62, audienceQuality:58, estimated:false},
+
+  {id:15, handle:"TechMisaki", market:"日本", platform:"YouTube", niche:"科技测评", nicheLocal:"テック系レビュー", lang:"日语", followers:890000, avgViews:260000, avgLikes:9800, avgComments:1200, avgShares:0, price:9000, contentMatch:80, audienceQuality:85, estimated:false},
+  {id:16, handle:"KenLabo", market:"日本", platform:"YouTube", niche:"生産性", nicheLocal:"生産性向上術", lang:"日语", followers:210000, avgViews:54000, avgLikes:2600, avgComments:410, avgShares:0, price:2600, contentMatch:88, audienceQuality:79, estimated:false},
+  {id:17, handle:"StudyYui", market:"日本", platform:"YouTube", niche:"学生学習", nicheLocal:"学生の勉強法", lang:"日语", followers:62000, avgViews:18000, avgLikes:980, avgComments:140, avgShares:0, price:900, contentMatch:76, audienceQuality:71, estimated:false},
+  {id:18, handle:"AINao", market:"日本", platform:"X", niche:"AIツール", nicheLocal:"AIツール紹介", lang:"日语", followers:140000, avgViews:90000, avgLikes:2100, avgComments:180, avgShares:0, price:700, contentMatch:84, audienceQuality:68, estimated:true},
+  {id:19, handle:"ShigotoHackMiku", market:"日本", platform:"Instagram", niche:"職場", nicheLocal:"仕事術", lang:"日语", followers:34000, avgViews:12000, avgLikes:980, avgComments:60, avgShares:0, price:450, contentMatch:69, audienceQuality:64, estimated:false},
+  {id:20, handle:"GadgetBuYuto", market:"日本", platform:"YouTube", niche:"ガジェット", nicheLocal:"ガジェット紹介", lang:"日语", followers:480000, avgViews:140000, avgLikes:6200, avgComments:720, avgShares:0, price:6200, contentMatch:74, audienceQuality:81, estimated:false},
+  {id:21, handle:"BenkyoKoala", market:"日本", platform:"TikTok", niche:"学生KOC", nicheLocal:"学生向けコンテンツ", lang:"日语", followers:21000, avgViews:38000, avgLikes:3900, avgComments:140, avgShares:320, price:260, contentMatch:72, audienceQuality:61, estimated:false},
+  {id:22, handle:"ShachoSatoshi", market:"日本", platform:"YouTube", niche:"ビジネス", nicheLocal:"ビジネス系コンテンツ", lang:"日语", followers:1500000, avgViews:380000, avgLikes:16000, avgComments:1400, avgShares:0, price:22000, contentMatch:61, audienceQuality:87, estimated:false},
+  {id:23, handle:"DeskKurage", market:"日本", platform:"Instagram", niche:"学生KOC", nicheLocal:"学生向けコンテンツ", lang:"日语", followers:9200, avgViews:3400, avgLikes:260, avgComments:20, avgShares:0, price:160, contentMatch:63, audienceQuality:59, estimated:false},
+
+  {id:24, handle:"TechSumin", market:"韩国", platform:"YouTube", niche:"테크리뷰", nicheLocal:"테크 리뷰", lang:"韩语", followers:720000, avgViews:240000, avgLikes:11000, avgComments:980, avgShares:0, price:8500, contentMatch:81, audienceQuality:84, estimated:false},
+  {id:25, handle:"ProductiveJihyun", market:"韩国", platform:"YouTube", niche:"생산성", nicheLocal:"생산성 콘텐츠", lang:"韩语", followers:180000, avgViews:48000, avgLikes:2400, avgComments:300, avgShares:0, price:2100, contentMatch:87, audienceQuality:77, estimated:false},
+  {id:26, handle:"GongstaMinji", market:"韩国", platform:"Instagram", niche:"학생 학습", nicheLocal:"학생 학습 콘텐츠", lang:"韩语", followers:52000, avgViews:19000, avgLikes:1600, avgComments:90, avgShares:0, price:600, contentMatch:75, audienceQuality:70, estimated:false},
+  {id:27, handle:"JikjangHye", market:"韩国", platform:"YouTube", niche:"직장인 성장", nicheLocal:"직장인 성장 콘텐츠", lang:"韩语", followers:340000, avgViews:92000, avgLikes:4200, avgComments:480, avgShares:0, price:3600, contentMatch:78, audienceQuality:75, estimated:false},
+  {id:28, handle:"AIDaruJun", market:"韩国", platform:"NaverBlog", niche:"AI도구", nicheLocal:"AI 도구 소개", lang:"韩语", followers:46000, avgViews:8000, avgLikes:210, avgComments:40, avgShares:0, price:500, contentMatch:83, audienceQuality:66, estimated:true},
+  {id:29, handle:"GukssungLabMinho", market:"韩国", platform:"TikTok", niche:"직장/공부", nicheLocal:"직장·공부 콘텐츠", lang:"韩语", followers:76000, avgViews:130000, avgLikes:14000, avgComments:260, avgShares:1200, price:850, contentMatch:73, audienceQuality:68, estimated:false},
+  {id:30, handle:"JjokkomiNoteYerin", market:"韩国", platform:"Instagram", niche:"학생 KOC", nicheLocal:"학생 콘텐츠", lang:"韩语", followers:11000, avgViews:4200, avgLikes:330, avgComments:22, avgShares:0, price:190, contentMatch:65, audienceQuality:60, estimated:false},
+  {id:31, handle:"WorkflowWes", market:"北美", platform:"YouTube", niche:"生产力工具", nicheLocal:"productivity tools", lang:"英语", followers:118000, avgViews:34000, avgLikes:1900, avgComments:170, avgShares:0, price:1600, contentMatch:86, audienceQuality:80, estimated:false},
+  {id:32, handle:"HanguelHomin", market:"韩国", platform:"YouTube", niche:"자기계발", nicheLocal:"자기계발 콘텐츠", lang:"韩语", followers:29000, avgViews:9600, avgLikes:520, avgComments:60, avgShares:0, price:650, contentMatch:70, audienceQuality:64, estimated:false},
+];
+
+// 触达状态 (阶段4使用), 初始全部"待触达"
+const outreach = {};
+DATA.forEach(d => outreach[d.id] = { status:"待触达", date:"", channel:"", note:"" });
+
+let currentStage = 1;
+let selectedKocId = DATA[0].id;
+let sortState = { key: "composite", dir: "desc" };
+let marketFilter = "全部";
+let platformFilter = "全部";
+
+/* =========================================================
+   评分计算
+   ========================================================= */
+function engagementRate(d){
+  return (d.avgLikes + d.avgComments + (d.avgShares||0)) / d.followers * 100;
+}
+function cpm(d){
+  return d.price / (d.avgViews/1000);
+}
+function tierOf(d){
+  if(d.followers >= tierThreshold.head) return "头部";
+  if(d.followers >= tierThreshold.mid) return "腰部";
+  return "尾部/KOC";
+}
+function clamp(v,min,max){ return Math.max(min, Math.min(max, v)); }
+
+function scoreOf(d){
+  const er = engagementRate(d);
+  const bench = engagementBenchmark[d.platform] || 4;
+  const engagementScore = clamp((er / bench) * 100, 0, 100);
+
+  const qualityScore = d.audienceQuality;
+  const matchScore = d.contentMatch;
+
+  const c = cpm(d);
+  const {low, high} = cpmBenchmark;
+  const valueScore = clamp(100 - ((c - low) / (high - low)) * 100, 0, 100);
+
+  const totalW = weights.engagement + weights.quality + weights.match + weights.value;
+  const we = weights.engagement/totalW, wq = weights.quality/totalW, wm = weights.match/totalW, wv = weights.value/totalW;
+
+  const composite = engagementScore*we + qualityScore*wq + matchScore*wm + valueScore*wv;
+
+  return { er, cpm:c, engagementScore, qualityScore, matchScore, valueScore, composite, we, wq, wm, wv };
+}
+
+function fmtInt(n){ return Math.round(n).toLocaleString('en-US'); }
+function fmtMoney(n){ return '$' + Math.round(n).toLocaleString('en-US'); }
+function fmtPct(n, d=1){ return n.toFixed(d) + '%'; }
+
+/* =========================================================
+   导航切换
+   ========================================================= */
+document.getElementById('rail-nav').addEventListener('click', (e)=>{
+  const btn = e.target.closest('.rail-btn');
+  if(!btn) return;
+  const stage = btn.dataset.stage;
+  document.querySelectorAll('.rail-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.stage-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('stage-'+stage).classList.add('active');
+  document.getElementById('stat-stage').textContent = '0'+stage+' / 05';
+  currentStage = Number(stage);
+  if(stage==="2") renderStage2();
+  if(stage==="3") renderStage3();
+  if(stage==="4") renderStage4();
+  if(stage==="5") renderStage5();
+});
+
+document.getElementById('stat-total').textContent = DATA.length;
+
+/* =========================================================
+   阶段 1: 数据采集
+   ========================================================= */
+function renderStage1(){
+  const el = document.getElementById('stage-1');
+  el.innerHTML = `
+    <div class="stage-head">
+      <div>
+        <h2>01 · 达人资源池</h2>
+        <p>按市场 / 平台分配计划采集的原始数据。红色徽标代表该平台无法公开获取精确播放量，已用可得的代理指标估算，采集时如实标注，不假装数据完整。</p>
+      </div>
+      <div class="stage-tag">${DATA.length} 条记录 · 3 市场 · 5 平台</div>
+    </div>
+
+    <div class="panel">
+      <div class="table-controls" id="s1-filters"></div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-key="handle">达人账号</th>
+              <th data-key="market">市场</th>
+              <th data-key="platform">平台</th>
+              <th data-key="niche">垂类</th>
+              <th data-key="followers" class="num">粉丝量</th>
+              <th data-key="avgViews" class="num">近10条均播放</th>
+              <th data-key="avgLikes" class="num">均点赞</th>
+              <th data-key="avgComments" class="num">均评论</th>
+              <th data-key="avgShares" class="num">均分享</th>
+              <th data-key="price" class="num">预估报价</th>
+            </tr>
+          </thead>
+          <tbody id="s1-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  const markets = ["全部","北美","日本","韩国"];
+  const filterWrap = document.getElementById('s1-filters');
+  filterWrap.innerHTML = markets.map(m=>
+    `<button class="filter-btn ${m===marketFilter?'active':''}" data-m="${m}">${m}</button>`
+  ).join('') + `<span style="width:1px;background:var(--line);align-self:stretch;margin:0 4px;"></span>` +
+  ["全部","YouTube","TikTok","Instagram","X","NaverBlog"].map(p=>
+    `<button class="filter-btn ${p===platformFilter?'active':''}" data-p="${p}">${p}</button>`
+  ).join('');
+
+  filterWrap.querySelectorAll('[data-m]').forEach(b=>b.addEventListener('click',()=>{marketFilter=b.dataset.m; renderStage1();}));
+  filterWrap.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>{platformFilter=b.dataset.p; renderStage1();}));
+
+  el.querySelectorAll('thead th[data-key]').forEach(th=>{
+    th.addEventListener('click',()=>{
+      const key = th.dataset.key;
+      if(sortState.key===key) sortState.dir = sortState.dir==='desc'?'asc':'desc';
+      else { sortState.key=key; sortState.dir='desc'; }
+      renderS1Table();
+    });
+  });
+
+  renderS1Table();
+}
+
+function renderS1Table(){
+  let rows = DATA.filter(d => (marketFilter==="全部"||d.market===marketFilter) && (platformFilter==="全部"||d.platform===platformFilter));
+  rows.sort((a,b)=>{
+    const dir = sortState.dir==='desc'?-1:1;
+    const av = a[sortState.key], bv = b[sortState.key];
+    if(typeof av === 'string') return av.localeCompare(bv)*dir;
+    return (av-bv)*dir;
+  });
+  document.getElementById('s1-tbody').innerHTML = rows.map(d=>`
+    <tr>
+      <td class="strong">${d.handle}</td>
+      <td>${d.market}</td>
+      <td>${d.platform}</td>
+      <td>${d.niche}</td>
+      <td class="num">${fmtInt(d.followers)}</td>
+      <td class="num">${fmtInt(d.avgViews)}${d.estimated?'<span class="pill pill-est">估算</span>':''}</td>
+      <td class="num">${fmtInt(d.avgLikes)}</td>
+      <td class="num">${fmtInt(d.avgComments)}</td>
+      <td class="num">${d.avgShares?fmtInt(d.avgShares):'—'}</td>
+      <td class="num">${fmtMoney(d.price)}</td>
+    </tr>
+  `).join('');
+}
+
+renderStage1();
+
+/* =========================================================
+   阶段 2: 智能评分引擎
+   ========================================================= */
+function renderStage2(){
+  const el = document.getElementById('stage-2');
+  el.innerHTML = `
+    <div class="stage-head">
+      <div>
+        <h2>02 · 智能评分引擎</h2>
+        <p>100分制综合评分，四个维度加权求和。下方的权重、分级门槛、互动率/CPM基准全部可拖动调整——不是写死的规则，你可以按Kimi当前的增长阶段实时校准。</p>
+      </div>
+      <div class="stage-tag">拖动任意参数 · 全表实时重算</div>
+    </div>
+
+    <div class="panel">
+      <h3>评分权重配置</h3>
+      <p class="sub">四项权重会自动归一化为100%，不需要你手动凑整。</p>
+      <div class="config-grid">
+        <div class="field">
+          <label>互动质量 <span class="val" id="w-engagement-val">${weights.engagement}</span></label>
+          <input type="range" min="0" max="100" value="${weights.engagement}" data-w="engagement">
+        </div>
+        <div class="field">
+          <label>粉丝/受众健康度 <span class="val" id="w-quality-val">${weights.quality}</span></label>
+          <input type="range" min="0" max="100" value="${weights.quality}" data-w="quality">
+        </div>
+        <div class="field">
+          <label>内容匹配度 <span class="val" id="w-match-val">${weights.match}</span></label>
+          <input type="range" min="0" max="100" value="${weights.match}" data-w="match">
+        </div>
+        <div class="field">
+          <label>性价比 / CPM效率 <span class="val" id="w-value-val">${weights.value}</span></label>
+          <input type="range" min="0" max="100" value="${weights.value}" data-w="value">
+        </div>
+      </div>
+      <div class="disclaimer" id="w-normalized"></div>
+    </div>
+
+    <div class="panel">
+      <h3>分级门槛与基准</h3>
+      <p class="sub">粉丝分级门槛、各平台互动率基准、CPM基准区间，均按2026年行业公开报告量级设定的默认值，可自行修改。</p>
+      <div class="config-grid">
+        <div class="field">
+          <label>头部门槛(粉丝数)</label>
+          <div class="inline-num"><input type="number" id="t-head" value="${tierThreshold.head}" step="10000"></div>
+        </div>
+        <div class="field">
+          <label>腰部门槛(粉丝数)</label>
+          <div class="inline-num"><input type="number" id="t-mid" value="${tierThreshold.mid}" step="1000"></div>
+        </div>
+        <div class="field">
+          <label>CPM基准 - 低 ($)</label>
+          <div class="inline-num"><input type="number" id="cpm-low" value="${cpmBenchmark.low}"></div>
+        </div>
+        <div class="field">
+          <label>CPM基准 - 高 ($)</label>
+          <div class="inline-num"><input type="number" id="cpm-high" value="${cpmBenchmark.high}"></div>
+        </div>
+      </div>
+      <div class="config-grid" style="margin-top:16px;">
+        ${Object.keys(engagementBenchmark).map(p=>`
+          <div class="field">
+            <label>${p} 优秀互动率基准 (%)</label>
+            <input type="number" step="0.1" class="er-bench" data-p="${p}" value="${engagementBenchmark[p]}">
+          </div>
+        `).join('')}
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>综合评分排行</h3>
+        <p class="sub">点击任意一行，右侧查看该达人的评分构成明细。受众健康度与内容匹配度可直接在表内编辑，代表你的人工判断介入。</p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>达人</th><th>分级</th><th class="num">互动率</th><th class="num">互动质量分</th>
+                <th class="num">受众健康度</th><th class="num">内容匹配度</th><th class="num">CPM</th>
+                <th class="num">性价比分</th><th class="num">综合得分</th>
+              </tr>
+            </thead>
+            <tbody id="s2-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+      <div class="panel">
+        <h3>评分构成 · <span id="gauge-name">—</span></h3>
+        <div class="gauge-wrap">
+          <div class="gauge" id="gauge"><div class="gauge-inner"><div class="score" id="gauge-score">--</div><div class="of100">/ 100</div></div></div>
+          <div class="gauge-legend" id="gauge-legend"></div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  el.querySelectorAll('input[data-w]').forEach(inp=>{
+    inp.addEventListener('input', ()=>{
+      weights[inp.dataset.w] = Number(inp.value);
+      document.getElementById('w-'+inp.dataset.w+'-val').textContent = inp.value;
+      updateNormalizedNote();
+      renderS2Table();
+      renderGauge();
+    });
+  });
+  document.getElementById('t-head').addEventListener('input', e=>{ tierThreshold.head = Number(e.target.value)||0; renderS2Table(); });
+  document.getElementById('t-mid').addEventListener('input', e=>{ tierThreshold.mid = Number(e.target.value)||0; renderS2Table(); });
+  document.getElementById('cpm-low').addEventListener('input', e=>{ cpmBenchmark.low = Number(e.target.value)||0; renderS2Table(); renderGauge(); });
+  document.getElementById('cpm-high').addEventListener('input', e=>{ cpmBenchmark.high = Number(e.target.value)||0; renderS2Table(); renderGauge(); });
+  el.querySelectorAll('.er-bench').forEach(inp=>{
+    inp.addEventListener('input', ()=>{ engagementBenchmark[inp.dataset.p] = Number(inp.value)||0.1; renderS2Table(); renderGauge(); });
+  });
+
+  updateNormalizedNote();
+  renderS2Table();
+  renderGauge();
+}
+
+function updateNormalizedNote(){
+  const total = weights.engagement + weights.quality + weights.match + weights.value;
+  document.getElementById('w-normalized').textContent =
+    `归一化后实际占比 → 互动质量 ${(weights.engagement/total*100).toFixed(0)}% · 受众健康度 ${(weights.quality/total*100).toFixed(0)}% · 内容匹配度 ${(weights.match/total*100).toFixed(0)}% · 性价比 ${(weights.value/total*100).toFixed(0)}%`;
+}
+
+function renderS2Table(){
+  const rows = DATA.map(d=>({d, s:scoreOf(d)}));
+  rows.sort((a,b)=>b.s.composite - a.s.composite);
+  document.getElementById('s2-tbody').innerHTML = rows.map(({d,s})=>{
+    const tier = tierOf(d);
+    const tierClass = tier==="头部"?"pill-head":tier==="腰部"?"pill-mid":"pill-tail";
+    return `
+    <tr class="${d.id===selectedKocId?'selected':''}" data-id="${d.id}">
+      <td class="strong">${d.handle}</td>
+      <td><span class="pill ${tierClass}">${tier}</span></td>
+      <td class="num">${fmtPct(s.er,2)}</td>
+      <td class="num">${s.engagementScore.toFixed(0)}</td>
+      <td class="num"><input type="number" min="0" max="100" value="${d.audienceQuality}" data-id="${d.id}" data-field="audienceQuality"></td>
+      <td class="num"><input type="number" min="0" max="100" value="${d.contentMatch}" data-id="${d.id}" data-field="contentMatch"></td>
+      <td class="num">$${s.cpm.toFixed(1)}</td>
+      <td class="num">${s.valueScore.toFixed(0)}</td>
+      <td class="num strong">${s.composite.toFixed(1)}</td>
+    </tr>`;
+  }).join('');
+
+  document.querySelectorAll('#s2-tbody tr').forEach(tr=>{
+    tr.addEventListener('click', (e)=>{
+      if(e.target.tagName==='INPUT') return;
+      selectedKocId = Number(tr.dataset.id);
+      renderS2Table();
+      renderGauge();
+    });
+  });
+  document.querySelectorAll('#s2-tbody input').forEach(inp=>{
+    inp.addEventListener('click', e=>e.stopPropagation());
+    inp.addEventListener('input', e=>{
+      const id = Number(inp.dataset.id), field = inp.dataset.field;
+      const rec = DATA.find(x=>x.id===id);
+      rec[field] = clamp(Number(inp.value)||0, 0, 100);
+      renderGaugeIfSelected(id);
+      renderGaugeScoreCellOnly(id);
+    });
+  });
+}
+
+function renderGaugeScoreCellOnly(id){
+  clearTimeout(window.__s2Debounce);
+  window.__s2Debounce = setTimeout(()=>{ renderS2Table(); renderGauge(); }, 500);
+}
+function renderGaugeIfSelected(id){ if(id===selectedKocId) renderGauge(); }
+
+function renderGauge(){
+  const d = DATA.find(x=>x.id===selectedKocId);
+  if(!d) return;
+  const s = scoreOf(d);
+  document.getElementById('gauge-name').textContent = d.handle;
+  document.getElementById('gauge-score').textContent = s.composite.toFixed(1);
+
+  const parts = [
+    {label:'互动质量', score:s.engagementScore, w:s.we, color:'var(--teal)'},
+    {label:'受众健康度', score:s.qualityScore, w:s.wq, color:'var(--gold)'},
+    {label:'内容匹配度', score:s.matchScore, w:s.wm, color:'#8B7FD1'},
+    {label:'性价比', score:s.valueScore, w:s.wv, color:'var(--brick)'},
+  ];
+  let acc = 0;
+  const stops = parts.map(p=>{
+    const contribution = p.score * p.w;
+    const deg = (contribution/100)*360;
+    const from = acc, to = acc+deg;
+    acc = to;
+    return `${p.color} ${from}deg ${to}deg`;
+  });
+  if(acc < 360) stops.push(`rgba(232,230,222,0.06) ${acc}deg 360deg`);
+  document.getElementById('gauge').style.background = `conic-gradient(${stops.join(',')})`;
+
+  document.getElementById('gauge-legend').innerHTML = parts.map(p=>`
+    <div class="gauge-legend-row">
+      <span class="k"><span class="swatch" style="background:${p.color}"></span>${p.label} (权重${(p.w*100).toFixed(0)}%)</span>
+      <span class="v">${p.score.toFixed(0)} → ${(p.score*p.w).toFixed(1)}分</span>
+    </div>
+  `).join('');
+}
+
+/* =========================================================
+   阶段 3: AI 个性化邮件生成 (Prompt 驱动, 离线模拟输出)
+   ========================================================= */
+const sellingPointsPool = [
+  {id:'free', label:'首月免费试用', en:'a free first month of premium access', ja:'初月プレミアム無料体験', ko:'첫 달 프리미엄 무료 체험'},
+  {id:'custom', label:'内容自由度高', en:'full creative freedom on how you present it', ja:'紹介方法の自由度の高さ', ko:'자유로운 소개 방식'},
+  {id:'longterm', label:'长期合作机会', en:'the option of an ongoing partnership beyond one video', ja:'今後の継続的なコラボの可能性', ko:'단발성이 아닌 장기 협업 가능성'},
+  {id:'exclusive', label:'专属推广码', en:'a unique discount code for your audience', ja:'あなた専用の割引コード', ko:'전용 할인 코드 제공'},
+];
+let checkedPoints = ['free','custom'];
+let toneMode = 'friendly';
+
+function renderStage3(){
+  const el = document.getElementById('stage-3');
+  const d = DATA.find(x=>x.id===selectedKocId) || DATA[0];
+  el.innerHTML = `
+    <div class="stage-head">
+      <div>
+        <h2>03 · AI个性化触达邮件生成</h2>
+        <p>选定一位达人后，页面会把该达人的真实字段拼装进Prompt模板，再交给大模型生成初稿。本页为离线演示，展示的是Prompt设计逻辑与预期产出效果，而非实时调用在线接口。</p>
+      </div>
+      <div class="stage-tag">Prompt模板 → 变量填充 → 示例产出</div>
+    </div>
+
+    <div class="grid-2">
+      <div class="panel">
+        <h3>触达配置</h3>
+        <div class="field" style="margin-bottom:16px;">
+          <label>选择达人</label>
+          <select id="s3-select"></select>
+        </div>
+        <div class="field" style="margin-bottom:16px;">
+          <label>语气</label>
+          <select id="s3-tone">
+            <option value="friendly" ${toneMode==='friendly'?'selected':''}>亲切随和</option>
+            <option value="formal" ${toneMode==='formal'?'selected':''}>专业简洁</option>
+          </select>
+        </div>
+        <div class="field">
+          <label>合作卖点(可多选)</label>
+          <div class="chip-row" id="s3-chips">
+            ${sellingPointsPool.map(p=>`
+              <label class="chip ${checkedPoints.includes(p.id)?'checked':''}" data-id="${p.id}">
+                <input type="checkbox" ${checkedPoints.includes(p.id)?'checked':''}> ${p.label}
+              </label>
+            `).join('')}
+          </div>
+        </div>
+        <div style="margin-top:18px;">
+          <button class="btn btn-primary" id="s3-generate">生成邮件初稿</button>
+          <button class="btn btn-ghost btn-sm" id="s3-copy" style="margin-left:8px;">复制</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>拼装后的Prompt</h3>
+        <p class="sub">变量(<span style="color:var(--gold)">高亮</span>)部分随左侧选择实时变化。</p>
+        <div class="prompt-box" id="s3-prompt"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px;">
+      <h3>生成结果</h3>
+      <div class="output-box" id="s3-output">点击"生成邮件初稿"查看示例产出。</div>
+      <div class="disclaimer">以下产出为基于该Prompt在真实场景中调用大模型可生成的示例效果，本页离线模拟展示，用于演示Prompt设计能力，非实时在线生成。</div>
+    </div>
+  `;
+
+  const select = document.getElementById('s3-select');
+  select.innerHTML = DATA.map(x=>`<option value="${x.id}" ${x.id===d.id?'selected':''}>${x.handle} · ${x.market} · ${x.platform}</option>`).join('');
+  select.addEventListener('change', ()=>{ selectedKocId = Number(select.value); renderS3Prompt(); });
+  document.getElementById('s3-tone').addEventListener('change', e=>{ toneMode = e.target.value; renderS3Prompt(); });
+  document.querySelectorAll('#s3-chips .chip').forEach(chip=>{
+    chip.addEventListener('click', (e)=>{
+      e.preventDefault();
+      const id = chip.dataset.id;
+      if(checkedPoints.includes(id)) checkedPoints = checkedPoints.filter(x=>x!==id);
+      else checkedPoints = [...checkedPoints, id];
+      chip.classList.toggle('checked');
+      chip.querySelector('input').checked = checkedPoints.includes(id);
+      renderS3Prompt();
+    });
+  });
+  document.getElementById('s3-generate').addEventListener('click', renderS3Output);
+  document.getElementById('s3-copy').addEventListener('click', ()=>{
+    const text = document.getElementById('s3-output').textContent;
+    navigator.clipboard?.writeText(text);
+    const btn = document.getElementById('s3-copy');
+    const old = btn.textContent; btn.textContent = '已复制'; setTimeout(()=>btn.textContent=old, 1200);
+  });
+
+  renderS3Prompt();
+}
+
+function currentKoc3(){ return DATA.find(x=>x.id===selectedKocId) || DATA[0]; }
+
+function renderS3Prompt(){
+  const d = currentKoc3();
+  const points = sellingPointsPool.filter(p=>checkedPoints.includes(p.id)).map(p=>p.label).join('、');
+  document.getElementById('s3-prompt').innerHTML =
+`你是Kimi海外增长团队的达人合作负责人，请为以下达人撰写一封简短的商务合作邀约邮件(<span class="var">语言: ${d.lang}</span>)。
+
+【达人信息】
+账号: <span class="var">${d.handle}</span>
+平台: <span class="var">${d.platform}</span>
+市场: <span class="var">${d.market}</span>
+内容垂类: <span class="var">${d.nicheLocal}</span>（内部分类: ${d.niche}）
+近10条平均播放量: <span class="var">${fmtInt(d.avgViews)}</span>
+
+【邮件要求】
+- 语气: <span class="var">${toneMode==='friendly'?'亲切随和':'专业简洁'}</span>
+- 需自然提及以下合作卖点: <span class="var">${points || '(未选择)'}</span>
+- 开头要具体提及该达人近期内容方向，证明不是群发模板
+- 结尾给出清晰的下一步行动(回复邮件或预约15分钟通话)
+- 控制在120词以内`;
+
+  document.getElementById('s3-output').textContent = '点击"生成邮件初稿"查看示例产出。';
+}
+
+const marketLocalMap = {
+  '北美': { en:'North America', ja:'北米', ko:'북미' },
+  '日本': { en:'Japan', ja:'日本', ko:'일본' },
+  '韩国': { en:'Korea', ja:'韓国', ko:'한국' },
+};
+function marketLocal(d, code){ return (marketLocalMap[d.market] && marketLocalMap[d.market][code]) || d.market; }
+
+const emailTemplates = {
+  英语: (d, points, tone) => {
+    const opener = tone==='friendly'
+      ? `Hi ${d.handle}, I've been enjoying your recent ${d.nicheLocal} content — the format really fits how our users think.`
+      : `Hello, I've reviewed your recent work in ${d.nicheLocal} and believe there's a strong fit with our product.`;
+    const body = `I'm reaching out from Kimi's growth team. We're expanding in ${marketLocal(d,'en')} and think your channel would be a great match. As part of this, we'd offer ${points.map(p=>p.en).join(' and ')}.`;
+    const close = tone==='friendly'
+      ? `Would love to hear your thoughts — happy to jump on a quick 15-min call whenever works for you!`
+      : `Please let us know if you're interested, or feel free to schedule a short call at your convenience.`;
+    return `${opener}\n\n${body}\n\n${close}`;
+  },
+  日语: (d, points, tone) => {
+    const opener = tone==='friendly'
+      ? `${d.handle}様、いつも${d.nicheLocal}に関する発信を拝見しております。切り口がとても分かりやすく、弊社ユーザー層にも響く内容だと感じました。`
+      : `${d.handle}様、平素より${d.nicheLocal}分野でのご活躍を拝見しております。`;
+    const body = `Kimiのグローバル成長チームより連絡させていただきました。${marketLocal(d,'ja')}市場での展開にあたり、ぜひ${d.handle}様とご一緒できればと考えております。今回は${points.map(p=>p.ja).join('、')}をご用意しております。`;
+    const close = tone==='friendly'
+      ? `ご興味があれば、15分ほどお電話でお話しできれば嬉しいです。ご返信お待ちしております。`
+      : `ご興味がございましたら、ご返信いただけますと幸いです。`;
+    return `${opener}\n\n${body}\n\n${close}`;
+  },
+  韩语: (d, points, tone) => {
+    const opener = tone==='friendly'
+      ? `${d.handle}님, 최근 올려주신 ${d.nicheLocal} 잘 보고 있습니다. 저희 서비스 방향과도 잘 맞는 것 같아 연락드립니다.`
+      : `${d.handle}님, ${d.nicheLocal} 분야에서의 활동을 좋게 지켜보고 있습니다.`;
+    const body = `Kimi 글로벌 성장팀입니다. ${marketLocal(d,'ko')} 시장 확장을 준비하며 ${d.handle}님과의 협업을 제안드리고 싶습니다. 이번 협업에는 ${points.map(p=>p.ko).join(', ')} 등을 포함합니다.`;
+    const close = tone==='friendly'
+      ? `관심 있으시면 편하게 회신 주시거나, 15분 정도 짧은 통화도 좋습니다!`
+      : `관심 있으시면 회신 부탁드립니다.`;
+    return `${opener}\n\n${body}\n\n${close}`;
+  }
+};
+
+function renderS3Output(){
+  const d = currentKoc3();
+  const points = sellingPointsPool.filter(p=>checkedPoints.includes(p.id));
+  const template = emailTemplates[d.lang] || emailTemplates['英语'];
+  document.getElementById('s3-output').textContent = template(d, points.length?points:[sellingPointsPool[0]], toneMode);
+}
+
+/* =========================================================
+   阶段 4: 批量触达管理
+   ========================================================= */
+const statusOptions = ["待触达","已发送","已读","已回复","合作确认","婉拒"];
+let outreachLog = [];
+
+function renderStage4(){
+  const el = document.getElementById('stage-4');
+  el.innerHTML = `
+    <div class="stage-head">
+      <div>
+        <h2>04 · 批量触达管理</h2>
+        <p>登记每一位达人的触达状态，实时汇总发送数、回复率、合作确认率。"合作确认"的达人会自动进入阶段05的效果测算漏斗。</p>
+      </div>
+      <div class="stage-tag">状态驱动 · 与阶段05联动</div>
+    </div>
+
+    <div class="stat-bar" id="s4-stats"></div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; flex-wrap:wrap; gap:10px;">
+        <h3 style="margin:0;">触达状态表</h3>
+        <button class="btn btn-teal btn-sm" id="s4-batch">模拟批量发送(待触达 → 已发送)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>达人</th><th>市场</th><th>平台</th><th>状态</th><th>触达日期</th><th>渠道</th><th>备注</th></tr></thead>
+          <tbody id="s4-tbody"></tbody>
+        </table>
+      </div>
+      <div class="log-panel" id="s4-log"></div>
+    </div>
+  `;
+
+  document.getElementById('s4-batch').addEventListener('click', ()=>{
+    const now = new Date();
+    const ts = now.toTimeString().slice(0,8);
+    let count = 0;
+    DATA.forEach(d=>{
+      if(outreach[d.id].status==="待触达"){
+        outreach[d.id].status = "已发送";
+        outreach[d.id].date = now.toISOString().slice(0,10);
+        outreach[d.id].channel = outreach[d.id].channel || (d.platform==="YouTube"?"邮件":"站内私信");
+        count++;
+      }
+    });
+    outreachLog.unshift(`[${ts}] 批量发送执行完成，共 ${count} 位达人状态更新为"已发送"`);
+    renderStage4();
+  });
+
+  renderS4Table();
+  renderS4Stats();
+  document.getElementById('s4-log').innerHTML = outreachLog.slice(0,8).map(l=>`<div><span class="t">›</span> ${l}</div>`).join('') || '<div class="empty-hint">暂无操作记录</div>';
+}
+
+function renderS4Stats(){
+  const total = DATA.length;
+  const sent = DATA.filter(d=>outreach[d.id].status!=="待触达").length;
+  const replied = DATA.filter(d=>["已回复","合作确认","婉拒"].includes(outreach[d.id].status)).length;
+  const confirmed = DATA.filter(d=>outreach[d.id].status==="合作确认").length;
+  const replyRate = sent? (replied/sent*100).toFixed(0):0;
+  const confirmRate = replied? (confirmed/replied*100).toFixed(0):0;
+  document.getElementById('s4-stats').innerHTML = `
+    <div class="stat-cell"><div class="v">${total}</div><div class="l">达人总数</div></div>
+    <div class="stat-cell"><div class="v">${sent}</div><div class="l">已触达</div></div>
+    <div class="stat-cell"><div class="v">${replied}</div><div class="l">已回复</div></div>
+    <div class="stat-cell"><div class="v">${replyRate}%</div><div class="l">回复率</div></div>
+    <div class="stat-cell"><div class="v">${confirmed}</div><div class="l">合作确认</div></div>
+    <div class="stat-cell"><div class="v">${confirmRate}%</div><div class="l">回复→确认转化率</div></div>
+  `;
+}
+
+function renderS4Table(){
+  document.getElementById('s4-tbody').innerHTML = DATA.map(d=>{
+    const o = outreach[d.id];
+    return `
+    <tr>
+      <td class="strong">${d.handle}</td>
+      <td>${d.market}</td>
+      <td>${d.platform}</td>
+      <td>
+        <select data-id="${d.id}" class="s4-status">
+          ${statusOptions.map(s=>`<option ${o.status===s?'selected':''}>${s}</option>`).join('')}
+        </select>
+      </td>
+      <td><input type="date" data-id="${d.id}" class="s4-date" value="${o.date}"></td>
+      <td><input type="text" data-id="${d.id}" class="s4-channel" value="${o.channel}" placeholder="邮件/私信/官网表单"></td>
+      <td><input type="text" data-id="${d.id}" class="s4-note" value="${o.note}" placeholder="跟进备注"></td>
+    </tr>`;
+  }).join('');
+
+  document.querySelectorAll('.s4-status').forEach(sel=>sel.addEventListener('change', e=>{
+    outreach[Number(sel.dataset.id)].status = sel.value;
+    if(sel.value!=="待触达" && !outreach[Number(sel.dataset.id)].date){
+      outreach[Number(sel.dataset.id)].date = new Date().toISOString().slice(0,10);
+    }
+    renderS4Table(); renderS4Stats();
+  }));
+  document.querySelectorAll('.s4-date').forEach(inp=>inp.addEventListener('change', e=>{ outreach[Number(inp.dataset.id)].date = inp.value; }));
+  document.querySelectorAll('.s4-channel').forEach(inp=>inp.addEventListener('input', e=>{ outreach[Number(inp.dataset.id)].channel = inp.value; }));
+  document.querySelectorAll('.s4-note').forEach(inp=>inp.addEventListener('input', e=>{ outreach[Number(inp.dataset.id)].note = inp.value; }));
+}
+
+/* =========================================================
+   阶段 5: 效果追踪与复盘
+   ========================================================= */
+const assumptions = { ctr: 4, regRate: 35, payRate: 12, arpu: 18, cacBase: 'pay' };
+const retention = { w1: 62, w2: 48, w4: 34, w8: 22 };
+
+function renderStage5(){
+  const el = document.getElementById('stage-5');
+  const confirmed = DATA.filter(d=>outreach[d.id].status==="合作确认");
+  const pool = confirmed.length ? confirmed : DATA;
+  const totalViews = pool.reduce((sum,d)=>sum+d.avgViews,0);
+  const totalCost = pool.reduce((sum,d)=>sum+d.price,0);
+
+  el.innerHTML = `
+    <div class="stage-head">
+      <div>
+        <h2>05 · 效果追踪与复盘</h2>
+        <p>漏斗测算基于阶段04中"合作确认"的达人自动汇总(当前 ${confirmed.length} 位${confirmed.length?'':'，暂无确认账号，先用全部样本演示测算逻辑'})。转化率假设均可调整。</p>
+      </div>
+      <div class="stage-tag">曝光 → 点击 → 注册 → 付费</div>
+    </div>
+
+    <div class="panel">
+      <h3>转化假设配置</h3>
+      <div class="config-grid">
+        <div class="field"><label>曝光→点击率 (%)</label><input type="number" id="a-ctr" value="${assumptions.ctr}" step="0.1"></div>
+        <div class="field"><label>点击→注册率 (%)</label><input type="number" id="a-reg" value="${assumptions.regRate}" step="1"></div>
+        <div class="field"><label>注册→付费率 (%)</label><input type="number" id="a-pay" value="${assumptions.payRate}" step="1"></div>
+        <div class="field"><label>付费用户月ARPU ($)</label><input type="number" id="a-arpu" value="${assumptions.arpu}" step="1"></div>
+      </div>
+      <div class="field" style="margin-top:14px; max-width:220px;">
+        <label>CAC计算口径</label>
+        <select id="a-cacbase">
+          <option value="pay" ${assumptions.cacBase==='pay'?'selected':''}>总成本 ÷ 付费用户数</option>
+          <option value="reg" ${assumptions.cacBase==='reg'?'selected':''}>总成本 ÷ 注册用户数</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="panel">
+      <h3>转化漏斗</h3>
+      <div class="funnel" id="s5-funnel"></div>
+    </div>
+
+    <div class="kpi-grid" id="s5-kpi"></div>
+
+    <div class="panel">
+      <h3>留存曲线假设 (可调整)</h3>
+      <div class="config-grid">
+        <div class="field"><label>第1周留存(%)</label><input type="number" id="r-w1" value="${retention.w1}"></div>
+        <div class="field"><label>第2周留存(%)</label><input type="number" id="r-w2" value="${retention.w2}"></div>
+        <div class="field"><label>第4周留存(%)</label><input type="number" id="r-w4" value="${retention.w4}"></div>
+        <div class="field"><label>第8周留存(%)</label><input type="number" id="r-w8" value="${retention.w8}"></div>
+      </div>
+      <div class="retention-row" id="s5-retention"></div>
+    </div>
+
+    <div class="panel">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">自动生成周报</h3>
+        <button class="btn btn-ghost btn-sm" id="s5-copy-report">复制周报</button>
+      </div>
+      <div class="report-box" id="s5-report"></div>
+    </div>
+  `;
+
+  ['a-ctr','a-reg','a-pay','a-arpu'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', ()=>{
+      assumptions.ctr = Number(document.getElementById('a-ctr').value)||0;
+      assumptions.regRate = Number(document.getElementById('a-reg').value)||0;
+      assumptions.payRate = Number(document.getElementById('a-pay').value)||0;
+      assumptions.arpu = Number(document.getElementById('a-arpu').value)||0;
+      renderS5Compute(totalViews, totalCost, pool.length);
+    });
+  });
+  document.getElementById('a-cacbase').addEventListener('change', e=>{ assumptions.cacBase = e.target.value; renderS5Compute(totalViews, totalCost, pool.length); });
+  ['r-w1','r-w2','r-w4','r-w8'].forEach(id=>{
+    document.getElementById(id).addEventListener('input', ()=>{
+      retention.w1 = Number(document.getElementById('r-w1').value)||0;
+      retention.w2 = Number(document.getElementById('r-w2').value)||0;
+      retention.w4 = Number(document.getElementById('r-w4').value)||0;
+      retention.w8 = Number(document.getElementById('r-w8').value)||0;
+      renderS5Retention();
+    });
+  });
+  document.getElementById('s5-copy-report').addEventListener('click', ()=>{
+    navigator.clipboard?.writeText(document.getElementById('s5-report').textContent);
+    const btn = document.getElementById('s5-copy-report');
+    const old = btn.textContent; btn.textContent='已复制'; setTimeout(()=>btn.textContent=old,1200);
+  });
+
+  renderS5Compute(totalViews, totalCost, pool.length);
+  renderS5Retention();
+}
+
+function renderS5Compute(totalViews, totalCost, kocCount){
+  const exposure = totalViews;
+  const clicks = exposure * (assumptions.ctr/100);
+  const regs = clicks * (assumptions.regRate/100);
+  const pays = regs * (assumptions.payRate/100);
+  const denom = assumptions.cacBase==='pay' ? pays : regs;
+  const cac = denom>0 ? totalCost/denom : 0;
+  const revenue = pays * assumptions.arpu;
+  const roi = totalCost>0 ? ((revenue-totalCost)/totalCost*100) : 0;
+
+  const steps = [
+    {label:'曝光(播放量)', v:exposure},
+    {label:'点击', v:clicks},
+    {label:'注册', v:regs},
+    {label:'付费', v:pays},
+  ];
+  const max = steps[0].v || 1;
+  document.getElementById('s5-funnel').innerHTML = steps.map(s=>`
+    <div class="funnel-bar">
+      <div class="bar" style="height:${Math.max(6,(s.v/max*140))}px"></div>
+      <div class="fv">${fmtInt(s.v)}</div>
+      <div class="fl">${s.label}</div>
+    </div>
+  `).join('');
+
+  document.getElementById('s5-kpi').innerHTML = `
+    <div class="kpi"><div class="l">参与达人数</div><div class="v">${kocCount}</div></div>
+    <div class="kpi"><div class="l">达人合作总成本</div><div class="v">${fmtMoney(totalCost)}</div></div>
+    <div class="kpi"><div class="l">CAC</div><div class="v">${fmtMoney(cac)}</div></div>
+    <div class="kpi"><div class="l">预估月收入</div><div class="v">${fmtMoney(revenue)}</div></div>
+    <div class="kpi"><div class="l">ROI</div><div class="v ${roi>=0?'good':'bad'}">${roi.toFixed(0)}%</div></div>
+  `;
+
+  window.__s5report = {exposure, clicks, regs, pays, cac, roi, kocCount, totalCost};
+  renderS5Report();
+}
+
+function renderS5Retention(){
+  const max = 100;
+  const rows = [
+    {l:'第1周', v:retention.w1}, {l:'第2周', v:retention.w2}, {l:'第4周', v:retention.w4}, {l:'第8周', v:retention.w8}
+  ];
+  document.getElementById('s5-retention').innerHTML = rows.map(r=>`
+    <div class="retention-bar">
+      <div class="bar" style="height:${Math.max(4,r.v/max*80)}px"></div>
+      <div class="lab">${r.l}<br>${r.v}%</div>
+    </div>
+  `).join('');
+  renderS5Report();
+}
+
+function renderS5Report(){
+  const box = document.getElementById('s5-report');
+  if(!box || !window.__s5report) return;
+  const r = window.__s5report;
+  const weekLabel = new Date().toISOString().slice(0,10);
+  box.innerHTML =
+`周报 · ${weekLabel}
+
+本周共有 <b>${r.kocCount}</b> 位达人进入"合作确认"状态，累计预估曝光(播放量) <b>${fmtInt(r.exposure)}</b>，按当前转化假设测算：点击 <b>${fmtInt(r.clicks)}</b> → 注册 <b>${fmtInt(r.regs)}</b> → 付费 <b>${fmtInt(r.pays)}</b>。
+
+达人合作总成本 <b>${fmtMoney(r.totalCost)}</b>，CAC 约为 <b>${fmtMoney(r.cac)}</b>，ROI 约 <b>${r.roi.toFixed(0)}%</b>。
+
+留存假设：第1周 <b>${retention.w1}%</b> / 第4周 <b>${retention.w4}%</b> / 第8周 <b>${retention.w8}%</b>，如第4周留存低于30%，建议下周优先排查新用户首次使用引导环节。
+
+下周计划：优先跟进阶段04中"已回复"但尚未确认的达人，并将预算适度向CPM表现更优的腰部账号倾斜。`;
+}
+
+document.getElementById('stat-total').textContent = DATA.length;
+</script>
+</body>
+</html>
